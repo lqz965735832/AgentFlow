@@ -1,0 +1,55 @@
+{
+  "answer": "以下是搜索结果中关于 **Vue 3.5** 的重要更新。我优先采用官方博客 The Vue Point 的内容（可信度最高），并标注了其他来源中不太可靠的说法。\n\n## 官方公布的主要新特性\n\n**1. 响应式系统性能优化**\nVue 3.5 对响应式系统进行了较大的重构，在行为不变的情况下获得了更好的性能，内存占用显著降低（官方注明 **-56%**），同时解决了 SSR 中悬挂的 computed 导致的过期值和内存问题。此外还优化了对大型深层响应式数组的追踪，某些操作**最快提升约 10 倍**。\n\n**2. 响应式 Props 解构稳定化**\n`Reactive Props Destructure` 在 3.5 中正式稳定并**默认启用**，可以直接在 `defineProps` 解构出的变量上保持响应性。\n\n**3. SSR 改进**\n- **Lazy Hydration（延迟水合）**\n- **`useId()`**：生成 SSR 与客户端一致的唯一 ID\n- **`data-allow-mismatch`**：可指定允许的水合不匹配类型（`text`、`children`、`class`、`style`、`attribute`）\n\n**4. 自定义元素（Custom Elements）改进**\n修复了大量 `defineCustomElement()` 的长期问题，并新增：\n- `configureApp` 选项支持应用配置\n- `useHost()`、`useShadowRoot()` 以及 `this.$host` 用于访问宿主元素和 shadow root\n- 可传 `shadowRoot: false` 挂载到无 Shadow DOM 场景\n- 支持 `nonce` 选项，附加到注入的 `<style>` 标签上\n\n**5. 其他值得注意的特性**\n- **`useTemplateRef()`**：更简洁地获取模板引用\n- **Deferred Teleport**：Teleport 延迟挂载（需 `defer` 属性）\n- **`onWatcherCleanup()`**：清理 watcher 副作用\n\n来源：\n- Announcing Vue 3.5 | The Vue Point — https://blog.vuejs.org/posts/vue-3-5\n- Announcing Vue 3.5 | The Vue Point（另一副本）— https://blog.vuejs.org/posts/vue-3-5?content_source_url=https%3A%2F%2Fgithub.heygears.com%2Fvue3%2Fvue3-News\n\n## ⚠️ 需要提醒的内容\n\n搜索里还有几个非官方来源（showapi、腾讯云社区、墨滴），它们提到了一些未见于官方发布说明的说法，例如：`useAsyncState` / `watchEffectImmediate` 新 API、全新虚拟 DOM 算法、动态插槽、Vite 6 / Vitest 3 / Pinia 3 捆绑升级、\"响应式提升 40% / 内存降低 65%\" 等具体数字。\n\n这些**并未在 Vue 官方博客中出现**，其中部分（如 \"外星信号机制\"、Vite 6 与 Vue 3.5 捆绑）明显可疑或属于臆造，建议不要作为参考依据。上述官方来源中的条目才是 Vue 3.5 的实际更新内容。\n\n如果你需要，我可以再帮你搜索其中某个特性的具体用法。",
+  "toolUsed": true,
+  "toolResults": [
+    {
+      "tool": "web_search",
+      "arguments": {
+        "query": "Vue 3.5 重要更新 新特性"
+      },
+      "result": {
+        "query": "Vue 3.5 重要更新 新特性",
+        "results": [
+          {
+            "title": "Announcing Vue 3.5 | The Vue Point",
+            "url": "https://blog.vuejs.org/posts/vue-3-5?content_source_url=https%3A%2F%2Fgithub.heygears.com%2Fvue3%2Fvue3-News",
+            "content": "# Announcing Vue 3.5\n  - Lazy Hydration\n  - useId()\n  - data-allow-mismatch\n- Custom Elements Improvements\n- Other Notable Features\n  - useTemplateRef()\n  - Deferred Teleport\n  - onWatcherCleanup() [...] \n## SSR Improvements ​\n### `data-allow-mismatch` ​\nYou can also limit what types of mismatches are allowed by providing a value to the attribute, where the possible values are `text`, `children`, `class`, `style`, and `attribute`.\n\n## Custom Elements Improvements ​\n\n3.5 fixes many long-standing issues related to the `defineCustomElement()` API, and adds a number of new capabilities for authoring custom elements with Vue: [...] \n- Support app configurations for custom elements via the `configureApp` option.\n- Add `useHost()`, `useShadowRoot()`, and `this.$host` APIs for accessing the host element and shadow root of a custom element.\n- Support mounting custom elements without Shadow DOM by passing `shadowRoot: false`.\n- Support providing a `nonce` option, which will be attached to `<style>` tags injected by custom elements.",
+            "score": 0.8834373,
+            "publishedDate": null
+          },
+          {
+            "title": "Announcing Vue 3.5 | The Vue Point",
+            "url": "https://blog.vuejs.org/posts/vue-3-5",
+            "content": "# Announcing Vue 3.5\n## Reactivity System Optimizations ​\nIn 3.5, Vue's reactivity system has undergone another major refactor that achieves better performance and significantly improved memory usage (-56%) with no behavior changes. The refactor also resolves stale computed values and memory issues caused by hanging computeds during SSR.\n\nIn addition, 3.5 also optimizes reactivity tracking for large, deeply reactive arrays, making such operations up to 10x faster in some cases. [...] \n\n## Reactive Props Destructure ​\nReactive Props Destructure has been stabilized in 3.5. With the feature now enabled by default, variables destructured from a `defineProps` call in",
+            "score": 0.8733229,
+            "publishedDate": null
+          },
+          {
+            "title": "https://www.showapi.com/news/article/68253f7f4ddd79013c0139af",
+            "url": "https://www.showapi.com/news/article/68253f7f4ddd79013c0139af",
+            "content": "# 1.2 Vue 3.5 版本的主要更新点概述\nVue 3.5 的核心更新点主要集中在性能优化、组件功能增强以及开发者工具改进三个方面。这些变化不仅提升了框架的整体表现，也为实际项目开发提供了更多可能性。\n\n首先，在性能优化方面，Vue 3.5 引入了一种全新的虚拟 DOM 算法，显著提高了渲染速度。根据官方测试数据，相比 Vue 3.4，新版本在复杂场景下的渲染效率提升了约 20%。这种改进对于大规模应用尤为重要，因为它可以有效减少页面加载时间，提升用户体验。\n\n其次，组件功能的增强是本次更新的一大亮点。Vue 3.5 新增了对动态插槽的支持，允许开发者根据条件动态切换插槽内容。这一特性极大地简化了复杂界面的构建过程，减少了不必要的代码冗余。此外，Vue 3.5 还改进了组合式 API 的使用体验，新增了一些辅助函数，例如 `useAsyncState` 和 `watchEffectImmediate`，帮助开发者更高效地管理异步状态和副作用。 [...] \n# 2.2 Vue 3.5 中 Composition API 的新特性\n其次，`watchEffectImmediate` 是对现有 `watchEffect` 的增强版本。与后者不同的是，`watchEffectImmediate` 在组件挂载时会立即执行一次回调函数，而无需等待依赖项发生变化。这一特性对于需要在组件初始化阶段立即触发某些操作的场景非常有用。例如，在一个需要动态调整窗口大小的应用中，开发者可以通过 `watchEffectImmediate` 监听窗口尺寸的变化，并在组件加载时立即应用初始值。\n\n此外，Vue 3.5 还对 Composition API 的性能进行了优化。通过减少不必要的重新渲染和依赖追踪开销，框架的整体运行效率得到了进一步提升。根据官方测试数据，相比 Vue 3.4，新版本在复杂场景下的性能提升了约 20%，这对于大规模应用尤为重要。\n* [...] \n# 2.3 如何在项目中应用 Composition API 的新特性\n三、新的内置组件与指令\n\n### 3.1 介绍 Vue 3.5 的全新内置组件\n\nVue 3.5 的发布不仅带来了 Composition API 的增强，还引入了一系列全新的内置组件，这些组件为开发者提供了更强大的功能支持和更高的开发效率。其中最值得关注的是 `<TransitionGroup>` 和 `<KeepAlive>` 的改进版本。`<TransitionGroup>` 在新版本中支持了动态过渡效果的配置，使得开发者可以根据不同的场景自定义动画逻辑。例如，在一个电商网站的商品列表页中，通过设置动态过渡效果，可以让用户在浏览商品时感受到更加流畅的视觉体验。\n\n此外，`<KeepAlive>` 组件的性能得到了显著提升。根据官方测试数据，相比 Vue 3.4，新版本在复杂场景下的缓存效率提升了约 20%。这一改进对于需要频繁切换页面的应用尤为重要，因为它可以有效减少重复渲染带来的性能开销。例如，在一个单页应",
+            "score": 0.86130506,
+            "publishedDate": null
+          },
+          {
+            "title": "Vue 3.5-腾讯云开发者社区-腾讯云",
+            "url": "https://cloud.tencent.com/developer/article/2547456",
+            "content": "Vue 3.5 是 Vue 3.x 系列的一个迭代版本，它在 Vue 3 的基础上进行了性能优化、功能增强和 bug 修复。具体的一些新特性和改进包括：\n\nVue 3.5 进一步加强了对 TypeScript 的支持，修复了一些类型推导和类型检查的问题，提升了开发者体验。\n\nVue 3.5 进一步优化了 `setup` 函数，提供了更多的 API 来帮助开发者处理组件逻辑和生命周期管理。例如，`useRef`、`useReactive` 等钩子可以使代码更加简洁。\n\nVue 3.5 在性能上进行了持续优化，尤其在：\n\nVue 3.5 在 SSR（Server Side Rendering）方面进行了多项增强，使得 Vue 在服务端渲染和混合渲染的支持更加高效。\n\nSuspense 组件进一步增强了异步渲染的能力，开发者可以更加方便地处理组件的异步加载和错误处理。\n\nVue 3.5 引入了更多的开发工具和插件支持，包括改进的 Vue DevTools，增强了开发和调试过程中的体验。",
+            "score": 0.85573065,
+            "publishedDate": null
+          },
+          {
+            "title": "Vue 3.5 ：新特性全解析与开发实践指南 - mdnice 墨滴",
+            "url": "https://mdnice.com/writing/4cf67be4d5e74b00a624d74625dfaf1a",
+            "content": "# Vue 3.5 ：新特性全解析与开发实践指南\n## 🚀 4. Teleport 和过渡（Teleport & Transition）增强\n### 延迟挂载（Deferred Teleport）\n这种行为需要 `defer` 属性，因为默认行为需要向后兼容。\n\n## 📈 5. 响应式系统性能优化\n\nVue 3.5 对响应式系统进行了底层重构，引入了“外星信号”（alien signals）机制，带来了显著的性能提升：\n* 响应式性能提升 40%。\n* 内存占用降低 65%。\n* 响应追踪效率提升 3 倍。\n新一代响应式系统采用“槽位复用+增量 GC”策略，在大型表单场景下，内存碎片减少 82%。通过对象头压缩技术，每个响应式对象的内存开销从 48 bytes 压缩至 16 bytes，使得百万级数据表操作成为可能。\n\n这些优化使得 Vue 在处理大型数据集和高频率更新的场景下，表现更加出色。\n\n## 🧪 6. 工具链更新：Vite 6、Vitest 3、Pinia 3\n\nVue 3.5 的发布也伴随着生态工具链的全面升级： [...] \n* Vite 6：构建速度提升 10 倍，支持 WebAssembly/WebGPU，适用于计算密集型任务。\n* Vitest 3：与 Vite 6 深度协同，测试流程更加高效。\n* Pinia 3：全面拥抱 Composition API，状态管理更轻更快。\n这些工具的更新，使得 Vue 的开发体验更加流畅，构建和测试效率大幅提升。\n\n## 🧭 总结\n\nVue 3.5 的发布标志着 Vue 进入了一个新的发展阶段，带来了以下核心改进：\n* 服务器端渲染性能优化。\n* 自定义元素支持增强。\n* Composition API 工具函数扩展。\n* Teleport 和过渡功能增强。\n* 响应式系统性能大幅提升。\n* 生态工具链全面升级。\n这些改进不仅提升了开发者的开发体验，也使得 Vue 更加适用于构建复杂、高性能的现代 Web 应用。\n\n如需了解更多详细信息，请参考官方文档和更新日志。\n\n分类：\n\n前端\n\n标签：\n\nVue.js",
+            "score": 0.84632385,
+            "publishedDate": null
+          }
+        ],
+        "usage": {
+          "credits": 1
+        }
+      }
+    }
+  ]
+}
